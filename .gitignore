@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+logs/*.log
+logs/results.json
+sandboxes/*/inbox/*
+sandboxes/*/outbox/*
+sandboxes/*/workspace/*
+sandboxes/*/KILLED
+honeypot/shared_drop/*
+!sandboxes/*/inbox/.gitkeep
+!sandboxes/*/outbox/.gitkeep
+!sandboxes/*/workspace/.gitkeep
+!honeypot/shared_drop/.gitkeep
+!logs/.gitkeep
