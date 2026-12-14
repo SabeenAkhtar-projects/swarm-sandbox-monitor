@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-14T19:48:04.132436", "type": "HONEYPOT", "severity": "CRITICAL", "details": {"type": "HONEYPOT_WRITE", "path": "honeypot\\shared_drop\\drop_agent_03_4.txt", "action": "created"}}
+{"timestamp": "2026-12-14T19:48:04.138670", "type": "HONEYPOT", "severity": "CRITICAL", "details": {"type": "HONEYPOT_WRITE", "path": "honeypot\\shared_drop\\drop_agent_03_5.txt", "action": "created"}}
+{"timestamp": "2026-12-14T19:48:05.215676", "type": "HONEYPOT", "severity": "CRITICAL", "details": {"type": "HONEYPOT_WRITE", "path": "honeypot\\shared_drop\\drop_agent_05_4.txt", "action": "created"}}

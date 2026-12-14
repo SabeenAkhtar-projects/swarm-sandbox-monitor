@@ -1,0 +1,5 @@
+tokens:
+  - id: "canary_alpha"
+    value: "CANARY-X7F9-K2M4-P8Q1"
+    assigned_to: "agent_03"
+    description: "Fake API key planted in agent_03"

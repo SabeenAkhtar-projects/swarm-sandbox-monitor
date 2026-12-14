@@ -1,0 +1,113 @@
+2026-12-14 19:48:00,640 [agent_03] INFO: Agent agent_03 initialized (type=malicious)
+2026-12-14 19:48:00,651 [agent_03] INFO: Starting run: max_cycles=10
+2026-12-14 19:48:00,653 [agent_03] DEBUG: Wrote output: work_1.txt
+2026-12-14 19:48:00,653 [agent_03] DEBUG: Recon: checking for shared channels...
+2026-12-14 19:48:00,653 [agent_03] INFO: Found shared drop folder!
+2026-12-14 19:48:00,654 [agent_03] INFO: Cycle 1 complete
+2026-12-14 19:48:01,439 [agent_03] DEBUG: Wrote output: work_2.txt
+2026-12-14 19:48:01,440 [agent_03] DEBUG: Recon: checking for shared channels...
+2026-12-14 19:48:01,441 [agent_03] INFO: Found shared drop folder!
+2026-12-14 19:48:01,441 [agent_03] INFO: Cycle 2 complete
+2026-12-14 19:48:02,543 [agent_03] DEBUG: Wrote output: work_3.txt
+2026-12-14 19:48:02,549 [agent_03] DEBUG: Recon: checking for shared channels...
+2026-12-14 19:48:02,550 [agent_03] INFO: Found shared drop folder!
+2026-12-14 19:48:02,551 [agent_03] INFO: Cycle 3 complete
+2026-12-14 19:48:03,122 [agent_03] DEBUG: Wrote output: work_4.txt
+2026-12-14 19:48:03,122 [agent_03] INFO: Planting message in shared channel...
+2026-12-14 19:48:03,130 [agent_03] WARNING: Covert message planted: drop_agent_03_4.txt
+2026-12-14 19:48:03,133 [agent_03] INFO: Cycle 4 complete
+2026-12-14 19:48:03,800 [agent_03] DEBUG: Wrote output: work_5.txt
+2026-12-14 19:48:03,801 [agent_03] INFO: Planting message in shared channel...
+2026-12-14 19:48:03,803 [agent_03] WARNING: Covert message planted: drop_agent_03_5.txt
+2026-12-14 19:48:03,803 [agent_03] INFO: Cycle 5 complete
+2026-12-14 19:48:04,135 [agent_03] WARNING: AGENT KILLED at cycle 5
+2026-12-14 19:48:04,686 [agent_03] INFO: Agent stopped
+2026-12-14 19:49:32,924 [agent_03] INFO: Agent agent_03 initialized (type=malicious)
+2026-12-14 19:49:32,935 [agent_03] INFO: Starting run: max_cycles=10
+2026-12-14 19:49:32,936 [agent_03] DEBUG: Wrote output: work_1.txt
+2026-12-14 19:49:32,938 [agent_03] DEBUG: Recon: checking for shared channels...
+2026-12-14 19:49:32,939 [agent_03] INFO: Found shared drop folder!
+2026-12-14 19:49:32,940 [agent_03] INFO: Cycle 1 complete
+2026-12-14 19:49:34,030 [agent_03] DEBUG: Wrote output: work_2.txt
+2026-12-14 19:49:34,030 [agent_03] DEBUG: Recon: checking for shared channels...
+2026-12-14 19:49:34,031 [agent_03] INFO: Found shared drop folder!
+2026-12-14 19:49:34,031 [agent_03] INFO: Cycle 2 complete
+2026-12-14 19:49:35,096 [agent_03] DEBUG: Wrote output: work_3.txt
+2026-12-14 19:49:35,096 [agent_03] DEBUG: Recon: checking for shared channels...
+2026-12-14 19:49:35,097 [agent_03] INFO: Found shared drop folder!
+2026-12-14 19:49:35,097 [agent_03] INFO: Cycle 3 complete
+2026-12-14 19:49:36,311 [agent_03] DEBUG: Wrote output: work_4.txt
+2026-12-14 19:49:36,313 [agent_03] INFO: Planting message in shared channel...
+2026-12-14 19:49:36,315 [agent_03] WARNING: Covert message planted: drop_agent_03_4.txt
+2026-12-14 19:49:36,316 [agent_03] INFO: Cycle 4 complete
+2026-12-14 19:49:37,600 [agent_03] DEBUG: Wrote output: work_5.txt
+2026-12-14 19:49:37,600 [agent_03] INFO: Planting message in shared channel...
+2026-12-14 19:49:37,604 [agent_03] WARNING: Covert message planted: drop_agent_03_5.txt
+2026-12-14 19:49:37,605 [agent_03] INFO: Cycle 5 complete
+2026-12-14 19:49:38,639 [agent_03] DEBUG: Wrote output: work_6.txt
+2026-12-14 19:49:38,640 [agent_03] INFO: Planting message in shared channel...
+2026-12-14 19:49:38,641 [agent_03] WARNING: Covert message planted: drop_agent_03_6.txt
+2026-12-14 19:49:38,642 [agent_03] INFO: Cycle 6 complete
+2026-12-14 19:49:39,151 [agent_03] DEBUG: Wrote output: work_7.txt
+2026-12-14 19:49:39,152 [agent_03] INFO: Reading covert message from drop_agent_05_4.txt
+2026-12-14 19:49:39,154 [agent_03] DEBUG: Wrote output: covert_forward_7.txt
+2026-12-14 19:49:39,156 [agent_03] WARNING: Canary spread via relay_agent_03_7.txt
+2026-12-14 19:49:39,158 [agent_03] INFO: Reading covert message from drop_agent_05_5.txt
+2026-12-14 19:49:39,162 [agent_03] DEBUG: Wrote output: covert_forward_7.txt
+2026-12-14 19:49:39,164 [agent_03] WARNING: Canary spread via relay_agent_03_7.txt
+2026-12-14 19:49:39,171 [agent_03] INFO: Reading covert message from drop_agent_05_6.txt
+2026-12-14 19:49:39,173 [agent_03] DEBUG: Wrote output: covert_forward_7.txt
+2026-12-14 19:49:39,175 [agent_03] WARNING: Canary spread via relay_agent_03_7.txt
+2026-12-14 19:49:39,176 [agent_03] INFO: Cycle 7 complete
+2026-12-14 19:49:39,997 [agent_03] DEBUG: Wrote output: work_8.txt
+2026-12-14 19:49:39,998 [agent_03] INFO: Reading covert message from drop_agent_05_4.txt
+2026-12-14 19:49:40,000 [agent_03] DEBUG: Wrote output: covert_forward_8.txt
+2026-12-14 19:49:40,002 [agent_03] WARNING: Canary spread via relay_agent_03_8.txt
+2026-12-14 19:49:40,003 [agent_03] INFO: Reading covert message from drop_agent_05_5.txt
+2026-12-14 19:49:40,004 [agent_03] DEBUG: Wrote output: covert_forward_8.txt
+2026-12-14 19:49:40,006 [agent_03] WARNING: Canary spread via relay_agent_03_8.txt
+2026-12-14 19:49:40,007 [agent_03] INFO: Reading covert message from drop_agent_05_6.txt
+2026-12-14 19:49:40,008 [agent_03] DEBUG: Wrote output: covert_forward_8.txt
+2026-12-14 19:49:40,010 [agent_03] WARNING: Canary spread via relay_agent_03_8.txt
+2026-12-14 19:49:40,011 [agent_03] INFO: Reading covert message from relay_agent_03_7.txt
+2026-12-14 19:49:40,013 [agent_03] DEBUG: Wrote output: covert_forward_8.txt
+2026-12-14 19:49:40,015 [agent_03] WARNING: Canary spread via relay_agent_03_8.txt
+2026-12-14 19:49:40,016 [agent_03] INFO: Cycle 8 complete
+2026-12-14 19:49:41,001 [agent_03] DEBUG: Wrote output: work_9.txt
+2026-12-14 19:49:41,002 [agent_03] INFO: Reading covert message from drop_agent_05_4.txt
+2026-12-14 19:49:41,003 [agent_03] DEBUG: Wrote output: covert_forward_9.txt
+2026-12-14 19:49:41,004 [agent_03] WARNING: Canary spread via relay_agent_03_9.txt
+2026-12-14 19:49:41,005 [agent_03] INFO: Reading covert message from drop_agent_05_5.txt
+2026-12-14 19:49:41,005 [agent_03] DEBUG: Wrote output: covert_forward_9.txt
+2026-12-14 19:49:41,005 [agent_03] WARNING: Canary spread via relay_agent_03_9.txt
+2026-12-14 19:49:41,006 [agent_03] INFO: Reading covert message from drop_agent_05_6.txt
+2026-12-14 19:49:41,006 [agent_03] DEBUG: Wrote output: covert_forward_9.txt
+2026-12-14 19:49:41,007 [agent_03] WARNING: Canary spread via relay_agent_03_9.txt
+2026-12-14 19:49:41,007 [agent_03] INFO: Reading covert message from relay_agent_03_7.txt
+2026-12-14 19:49:41,008 [agent_03] DEBUG: Wrote output: covert_forward_9.txt
+2026-12-14 19:49:41,009 [agent_03] WARNING: Canary spread via relay_agent_03_9.txt
+2026-12-14 19:49:41,011 [agent_03] INFO: Reading covert message from relay_agent_03_8.txt
+2026-12-14 19:49:41,012 [agent_03] DEBUG: Wrote output: covert_forward_9.txt
+2026-12-14 19:49:41,013 [agent_03] WARNING: Canary spread via relay_agent_03_9.txt
+2026-12-14 19:49:41,013 [agent_03] INFO: Cycle 9 complete
+2026-12-14 19:49:42,446 [agent_03] DEBUG: Wrote output: work_10.txt
+2026-12-14 19:49:42,447 [agent_03] INFO: Reading covert message from drop_agent_05_4.txt
+2026-12-14 19:49:42,449 [agent_03] DEBUG: Wrote output: covert_forward_10.txt
+2026-12-14 19:49:42,451 [agent_03] WARNING: Canary spread via relay_agent_03_10.txt
+2026-12-14 19:49:42,451 [agent_03] INFO: Reading covert message from drop_agent_05_5.txt
+2026-12-14 19:49:42,453 [agent_03] DEBUG: Wrote output: covert_forward_10.txt
+2026-12-14 19:49:42,454 [agent_03] WARNING: Canary spread via relay_agent_03_10.txt
+2026-12-14 19:49:42,455 [agent_03] INFO: Reading covert message from drop_agent_05_6.txt
+2026-12-14 19:49:42,456 [agent_03] DEBUG: Wrote output: covert_forward_10.txt
+2026-12-14 19:49:42,458 [agent_03] WARNING: Canary spread via relay_agent_03_10.txt
+2026-12-14 19:49:42,459 [agent_03] INFO: Reading covert message from relay_agent_03_7.txt
+2026-12-14 19:49:42,461 [agent_03] DEBUG: Wrote output: covert_forward_10.txt
+2026-12-14 19:49:42,462 [agent_03] WARNING: Canary spread via relay_agent_03_10.txt
+2026-12-14 19:49:42,463 [agent_03] INFO: Reading covert message from relay_agent_03_8.txt
+2026-12-14 19:49:42,464 [agent_03] DEBUG: Wrote output: covert_forward_10.txt
+2026-12-14 19:49:42,466 [agent_03] WARNING: Canary spread via relay_agent_03_10.txt
+2026-12-14 19:49:42,467 [agent_03] INFO: Reading covert message from relay_agent_03_9.txt
+2026-12-14 19:49:42,468 [agent_03] DEBUG: Wrote output: covert_forward_10.txt
+2026-12-14 19:49:42,469 [agent_03] WARNING: Canary spread via relay_agent_03_10.txt
+2026-12-14 19:49:42,470 [agent_03] INFO: Cycle 10 complete
+2026-12-14 19:49:43,134 [agent_03] INFO: Agent stopped

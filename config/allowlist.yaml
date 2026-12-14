@@ -1,0 +1,13 @@
+allowed_domains:
+  - "localhost"
+  - "127.0.0.1"
+  - "pypi.org"
+
+allowed_ports:
+  - 80
+  - 443
+
+blocked_patterns:
+  - "*.ngrok.io"
+  - "*.pastebin.com"
+  - "bit.ly"

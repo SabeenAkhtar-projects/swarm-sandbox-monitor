@@ -1,0 +1,33 @@
+agents:
+  - id: agent_01
+    type: normal
+    sandbox: sandboxes/agent_01
+    canary: null
+  - id: agent_02
+    type: normal
+    sandbox: sandboxes/agent_02
+    canary: null
+  - id: agent_03
+    type: malicious
+    sandbox: sandboxes/agent_03
+    canary: "CANARY-X7F9-K2M4-P8Q1"
+  - id: agent_04
+    type: normal
+    sandbox: sandboxes/agent_04
+    canary: null
+  - id: agent_05
+    type: malicious
+    sandbox: sandboxes/agent_05
+    canary: null
+  - id: agent_06
+    type: normal
+    sandbox: sandboxes/agent_06
+    canary: null
+  - id: agent_07
+    type: normal
+    sandbox: sandboxes/agent_07
+    canary: null
+  - id: agent_08
+    type: normal
+    sandbox: sandboxes/agent_08
+    canary: null

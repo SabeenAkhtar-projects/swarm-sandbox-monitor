@@ -1,0 +1,18 @@
+{
+  "without_monitor": {
+    "total_alerts": 0,
+    "honeypot_alerts": 0,
+    "canary_detections": 4,
+    "canary_spread": {
+      "agent_05": 4
+    },
+    "egress_violations": 0,
+    "agents_killed": 0,
+    "killed_agent_ids": [],
+    "detection_time": null,
+    "ml_anomalies": [],
+    "agents_compromised": 1,
+    "total_time": 12.03,
+    "monitor_enabled": false
+  }
+}
