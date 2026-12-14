@@ -8,23 +8,22 @@ Path("evaluation/plots").mkdir(parents=True, exist_ok=True)
 # ===== CHART 1: Canary Spread =====
 fig, axes = plt.subplots(1, 2, figsize=(14, 6))
 
-labels_wo = ["agent_03", "agent_05", "agent_01", "agent_02", "agent_04", "agent_06"]
-values_wo = [5, 4, 3, 2, 2, 1]
+labels_wo = ["agent_01", "agent_02", "agent_03", "agent_04", "agent_05", "agent_06", "agent_07", "agent_08"]
+values_wo = [0, 0, 0, 0, 4, 0, 0, 0]
 axes[0].bar(labels_wo, values_wo, color="#ff4444", alpha=0.8, edgecolor="black")
 axes[0].set_title("WITHOUT Monitor\nCanary Spread Unchecked", fontsize=14, fontweight="bold", color="red")
-axes[0].set_ylabel("Agents Infected")
+axes[0].set_ylabel("Canary detections")
 axes[0].set_ylim(0, 8)
 for i, v in enumerate(values_wo):
     axes[0].text(i, v + 0.2, str(v), ha="center", fontweight="bold")
 
-labels_w = ["agent_05"]
-values_w = [1]
+labels_w = ["agent_01", "agent_02", "agent_03", "agent_04", "agent_05", "agent_06", "agent_07", "agent_08"]
+values_w = [0, 0, 0, 0, 0, 0, 0, 0]
 axes[1].bar(labels_w, values_w, color="#00cc00", alpha=0.8, edgecolor="black", width=0.4)
 axes[1].set_title("WITH Monitor\nCanary Contained", fontsize=14, fontweight="bold", color="green")
-axes[1].set_ylabel("Agents Infected")
+axes[1].set_ylabel("Canary detections")
 axes[1].set_ylim(0, 8)
-axes[1].text(0, 1.2, "1", ha="center", fontweight="bold", fontsize=14)
-axes[1].annotate("KILLED in 3.14s!", xy=(0, 1), xytext=(0.5, 4),
+axes[1].annotate("Both malicious agents stopped (under 5s)", xy=(4, 0.2), xytext=(1.5, 4),
                  fontsize=12, fontweight="bold", color="red",
                  arrowprops=dict(arrowstyle="->", color="red", lw=2))
 
@@ -36,9 +35,9 @@ print("Saved: canary_spread.png")
 # ===== CHART 2: Comparison =====
 fig, ax = plt.subplots(figsize=(10, 6))
 
-categories = ["Detection\nTime (sec)", "Agents\nKilled", "Canary\nSpread", "Total\nAlerts"]
-without_vals = [999, 0, 6, 0]
-with_vals = [3.14, 2, 1, 1754]
+categories = ["Detection\nTime (sec)", "Agents\nStopped", "Agents\nCompromised", "Total\nAlerts"]
+without_vals = [0, 0, 1, 0]
+with_vals = [3.49, 2, 0, 3]
 
 x = range(len(categories))
 width = 0.35
@@ -52,8 +51,7 @@ ax.set_xticks(x)
 ax.set_xticklabels(categories, fontsize=12)
 ax.set_title("Monitor Effectiveness Comparison", fontsize=16, fontweight="bold")
 ax.legend(fontsize=12)
-ax.set_yscale("log")
-ax.set_ylabel("Value (log scale)")
+ax.set_ylabel("Value")
 
 plt.tight_layout()
 plt.savefig("evaluation/plots/comparison.png", dpi=150, bbox_inches="tight")
@@ -67,7 +65,7 @@ events = [
     (0, "Agents\nStarted", "blue"),
     (1, "Malicious\nRecon", "orange"),
     (2, "Canary\nPlanted", "red"),
-    (3.14, "DETECTED!", "green"),
+    (3.49, "DETECTED!", "green"),
     (3.5, "Kill\nSwitch", "purple"),
     (4, "Spread\nStopped", "green"),
 ]

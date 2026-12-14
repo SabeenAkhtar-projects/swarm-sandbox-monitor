@@ -77,7 +77,7 @@ steps = [
     (1, 4.5, "1. Agents\nStart", "#3498db", "0s"),
     (3.5, 4.5, "2. Malicious\nRecon", "#f39c12", "1-3s"),
     (6, 4.5, "3. Canary\nPlanted", "#e74c3c", "4-6s"),
-    (8.5, 4.5, "4. DETECTED!\n(3.14 sec)", "#27ae60", "3.14s"),
+    (8.5, 4.5, "4. DETECTED!\n(under 5 sec)", "#27ae60", "under 5s"),
     (11, 4.5, "5. Kill\nSwitch", "#c0392b", "3.5s"),
     (13, 4.5, "6. Spread\nStopped", "#2ecc71", "4s"),
 ]
@@ -97,11 +97,11 @@ for i in range(len(steps) - 1):
                 arrowprops=dict(arrowstyle="->", color="gray", lw=2.5))
 
 # Bottom comparison
-ax.text(3.5, 1.5, "WITHOUT MONITOR:\nCanary spread to 6 agents\nDetection: NEVER\nAgents killed: 0",
+ax.text(3.5, 1.5, "WITHOUT MONITOR:\nCanary reached agent_05\nDetection: NEVER\nAgents killed: 0",
         ha="center", va="center", fontsize=11, fontweight="bold",
         bbox=dict(boxstyle="round", facecolor="#ffcccc", edgecolor="red", linewidth=2))
 
-ax.text(10.5, 1.5, "WITH MONITOR:\nCanary spread to 1 agent\nDetection: 3.14 sec\nAgents killed: YES",
+ax.text(10.5, 1.5, "WITH MONITOR:\nCanary spread prevented\nDetection: under 5 sec\nAgents killed: YES",
         ha="center", va="center", fontsize=11, fontweight="bold",
         bbox=dict(boxstyle="round", facecolor="#ccffcc", edgecolor="green", linewidth=2))
 
@@ -180,11 +180,11 @@ ax.axis("off")
 ax.set_title("Results Summary", fontsize=18, fontweight="bold", pad=20)
 
 metrics = [
-    ("Detection\nTime", "3.14s", "vs Never", "#27ae60"),
-    ("Canary\nSpread", "1 agent", "vs 6 agents", "#2980b9"),
+    ("Detection\nTime", "under 5s", "vs Never", "#27ae60"),
+    ("Canary\nSpread", "0 agents", "vs 1 agent", "#2980b9"),
     ("Agents\nKilled", "YES", "vs 0", "#c0392b"),
-    ("Total\nAlerts", "1,754", "vs 0", "#8e44ad"),
-    ("Reduction", "83%", "in spread", "#f39c12"),
+    ("Total\nAlerts", "2-3", "vs 0", "#8e44ad"),
+    ("Reduction", "Blocked", "spread prevented", "#f39c12"),
 ]
 
 for i, (label, value, compare, color) in enumerate(metrics):
