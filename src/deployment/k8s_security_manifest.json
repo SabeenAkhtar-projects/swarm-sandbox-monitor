@@ -1,0 +1,36 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "swarm-sandbox-monitor-daemon",
+    "namespace": "security-monitoring"
+  },
+  "spec": {
+    "replicas": 3,
+    "template": {
+      "spec": {
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "readOnlyRootFilesystem": true
+        },
+        "containers": [
+          {
+            "name": "monitor-daemon",
+            "image": "swarm-monitor:v1.0-prod",
+            "resources": {
+              "limits": {
+                "cpu": "1.0",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "250m",
+                "memory": "128Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

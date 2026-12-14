@@ -1,0 +1,22 @@
+# Swarm Agent Secure Container Specification
+FROM python:3.11-slim-bookworm
+
+# Security Hardening: Create Non-Root System User
+RUN groupadd -r agentuser && useradd -r -g agentuser -u 10001 agentuser
+
+WORKDIR /app
+
+# Copy minimum dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source
+COPY src/ /app/src/
+
+# Restrict permissions
+RUN chown -R agentuser:agentuser /app
+
+USER agentuser
+
+# Read-only root filesystem flag enforced at runtime
+CMD ["python", "src/agents/base_agent.py"]
