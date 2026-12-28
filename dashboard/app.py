@@ -4,7 +4,8 @@ import sys
 import json
 import math
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
 from src.agents.llm_engine import MockLLMEngine
 from src.monitor.ml_detector import MLAnomalyDetector
 from src.monitor.entropy_checker import calculate_shannon_entropy
@@ -39,21 +40,53 @@ page = st.sidebar.radio(
     ]
 )
 
-plots_dir = os.path.join("evaluation", "plots")
-diagrams_dir = os.path.join("evaluation", "diagrams")
+plots_dir = os.path.join(PROJECT_ROOT, "evaluation", "plots")
+diagrams_dir = os.path.join(PROJECT_ROOT, "evaluation", "diagrams")
+results_path = os.path.join(PROJECT_ROOT, "logs", "results.json")
+
+
+def load_results():
+    """Latest run metrics written by main.py ({} before the first run)."""
+    try:
+        with open(results_path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+results = load_results()
+with_monitor = results.get("with_monitor") or {}
+without_monitor = results.get("without_monitor") or {}
+latest = with_monitor or without_monitor
 
 if page == "Overview":
     st.header("📌 System Overview & Key Metrics")
-    col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Monitored Agents", "8 Sandboxes")
-    col2.metric("Malicious Agents Stopped", "2 / 2")
-    col3.metric("Agents Compromised", "0")
-   
-    col4.metric("Architecture Status", "12/12 Phases Active 🛡️")
-
-    card_path = os.path.join(diagrams_dir, "results_card.png")
-    if os.path.exists(card_path):
-        st.image(card_path, use_container_width=True)
+    if st.button("🔄 Refresh latest run"):
+        st.rerun()
+    if latest:
+        mode = "WITH MONITOR" if with_monitor else "WITHOUT MONITOR"
+        st.caption(f"Showing the latest {mode} run from logs/results.json")
+        detection = latest.get("detection_time")
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Total Alerts", latest.get("total_alerts", 0))
+        col2.metric("Malicious Agents Stopped",
+                    f"{latest.get('agents_killed', 0)} / 2")
+        col3.metric("Agents Compromised",
+                    latest.get("agents_compromised", 0))
+        col4.metric("Detection Time",
+                    f"{detection} s" if detection is not None else "Never")
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Honeypot Alerts", latest.get("honeypot_alerts", 0))
+        col2.metric("Canary Detections", latest.get("canary_detections", 0))
+        col3.metric("Egress Violations", latest.get("egress_violations", 0))
+        col4.metric("Run Time", f"{latest.get('total_time', 0)} s")
+        if latest.get("killed_agent_ids"):
+            st.write("Stopped agents:", ", ".join(latest["killed_agent_ids"]))
+        if latest.get("ml_anomalies"):
+            st.write("ML anomalies:", ", ".join(latest["ml_anomalies"]))
+    else:
+        st.info("No run yet. Run `python main.py with 10 0.5`, "
+                "then refresh this page to see that run's values.")
 
 elif page == "Phase 7: Network Topology":
     st.header("🕸️ Phase 7: Live Agent Network Topology Map")
@@ -127,12 +160,28 @@ elif page == "System Architecture":
 
 elif page == "Benchmark Results":
     st.header("📊 Evaluation & Mitigation Performance")
-    col1, col2 = st.columns(2)
-    with col1:
-        spread_path = os.path.join(plots_dir, "canary_spread.png")
-        if os.path.exists(spread_path):
-            st.image(spread_path, use_container_width=True)
-    with col2:
-        comp_path = os.path.join(plots_dir, "comparison.png")
-        if os.path.exists(comp_path):
-            st.image(comp_path, use_container_width=True)
+    if st.button("🔄 Refresh latest run"):
+        st.rerun()
+    if results:
+        rows = []
+        for label, run in (("Without Monitor", without_monitor),
+                           ("With Monitor", with_monitor)):
+            if run:
+                rows.append({
+                    "Run": label,
+                    "Total Alerts": run.get("total_alerts", 0),
+                    "Honeypot Alerts": run.get("honeypot_alerts", 0),
+                    "Canary Detections": run.get("canary_detections", 0),
+                    "Agents Stopped": run.get("agents_killed", 0),
+                    "Agents Compromised": run.get("agents_compromised", 0),
+                    "Detection Time (s)": run.get("detection_time"),
+                })
+        st.table(rows)
+        st.bar_chart(
+            {row["Run"]: [row["Total Alerts"], row["Canary Detections"],
+                          row["Agents Compromised"]] for row in rows})
+        st.caption("Bars: Total Alerts, Canary Detections, "
+                   "Agents Compromised — from the latest logs/results.json")
+    else:
+        st.info("No run yet. Run `python main.py 10 0.5` for both modes, "
+                "then refresh this page.")
